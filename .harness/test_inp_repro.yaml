@@ -1,0 +1,34 @@
+pipeline:
+  name: test inp repro
+  identifier: test_inp_repro
+  projectIdentifier: testingOPA
+  orgIdentifier: DoNotDeleteNikhil3
+  tags: {}
+  stages:
+    - stage:
+        name: s1
+        identifier: s1
+        description: ""
+        type: Custom
+        spec:
+          execution:
+            steps:
+              - step:
+                  type: Wait
+                  name: Wait_1
+                  identifier: Wait_1
+                  spec:
+                    duration: <+input>
+        tags: {}
+  notificationRules:
+    - name: test-datadog
+      identifier: testdatadog
+      pipelineEvents:
+        - type: PipelineStart
+      notificationMethod:
+        type: Datadog
+        spec:
+          userGroups: []
+          url: https://api.us5.datadoghq.com/api/v1/events
+          apiKey: fb6353916e38aada4c2ab59ba2f24395
+      enabled: true
